@@ -1,0 +1,53 @@
+#include <windows.h>
+#include "resources.h"
+
+1 RT_MANIFEST "app.manifest"
+IDI_APP ICON "assets\\Ptolemy.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", APP_NAME "\0"
+            VALUE "FileVersion", "1.0.0.0\0"
+            VALUE "ProductName", APP_NAME "\0"
+            VALUE "ProductVersion", "1.0.0.0\0"
+            VALUE "OriginalFilename", "Ptolemy.exe\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
+
+IDD_SETTINGS DIALOGEX 0, 0, 318, 244
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION APP_NAME
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT APP_NAME, IDC_TITLE, 43, 10, 261, 18
+    LTEXT "DESKTOP MOSAIC / CONTROL", IDC_SUBTITLE, 44, 30, 260, 9
+    LTEXT "&Library folder", -1, 14, 54, 290, 10
+    EDITTEXT IDC_FOLDER, 14, 66, 228, 16, ES_AUTOHSCROLL | ES_READONLY
+    PUSHBUTTON "&Browse...", IDC_BROWSE, 248, 66, 56, 16
+    LTEXT "Source &image", -1, 14, 90, 290, 10
+    COMBOBOX IDC_SOURCE, 14, 102, 290, 95, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT "", IDC_LIBRARY_NOTE, 14, 121, 290, 17
+    LTEXT "&Rotate every (minutes)", -1, 14, 144, 110, 10
+    EDITTEXT IDC_INTERVAL, 125, 140, 51, 16, ES_NUMBER | ES_AUTOHSCROLL
+    LTEXT "[ Status ]", IDC_STATUS_LABEL, 14, 168, 290, 10
+    CONTROL "", IDC_STATUS, "EDIT", WS_TABSTOP | ES_READONLY | ES_MULTILINE | ES_AUTOVSCROLL | WS_VSCROLL, 14, 181, 290, 30
+    PUSHBUTTON "Rotate &now", IDC_ROTATE, 14, 220, 74, 16
+    LTEXT "Uses saved source.", -1, 94, 223, 91, 10
+    DEFPUSHBUTTON "&Save", IDOK, 192, 220, 53, 16
+    PUSHBUTTON "Cancel", IDCANCEL, 251, 220, 53, 16
+END
+
